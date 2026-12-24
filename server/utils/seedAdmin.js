@@ -5,8 +5,13 @@ const User = require('../models/User');
 
 async function ensureAdminSeeded() {
   const name = process.env.ADMIN_NAME || 'Krikbuzz Admin';
-  const email = (process.env.ADMIN_EMAIL || 'admin@krikbuzz.live').toLowerCase().trim();
-  const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+  const email = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
+  const password = process.env.ADMIN_PASSWORD || '';
+
+  if (!email || !password) {
+    console.log('[Seed] ADMIN_EMAIL or ADMIN_PASSWORD not set; skipping automatic admin seed.');
+    return null;
+  }
 
   const existingByEmail = await User.findOne({ email });
   if (existingByEmail) {
