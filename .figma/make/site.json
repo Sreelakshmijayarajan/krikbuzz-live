@@ -1,0 +1,10 @@
+{
+  "description": "Follow cricket scores, explore match insights, make fan predictions, chat with supporters, and get AI-powered answers in one interactive platform for cricket fans.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Manrope, sans-serif;
+  --color-ivory: #fbf7ee;
+  --color-cream: #f4e9d2;
+  --color-coral: #e7473c;
+  --color-brick: #a52c28;
+  --color-forest: #176b45;
+  --color-mustard: #f4c542;
+  --color-royal: #4779e8;
+  --color-ink: #102a43;
+  --color-muted: #475b69;
+  --color-line: #e7dfd1;
+  --color-paper: #f5f0e6;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { background: var(--color-ivory); color: var(--color-ink); }
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
