@@ -5,8 +5,14 @@ const { generateBallCommentary, fallbackCommentary } = require('../services/aiSe
 const { settleOverPredictions } = require('../services/predictionService');
 const { broadcastToMatch, formatBallMessage } = require('../websocket/wsServer');
 
-const BATTERS_TEAM1 = ['R. Sharma', 'S. Gill', 'V. Kohli', 'S. Iyer', 'K. Rahul', 'H. Pandya', 'R. Jadeja'];
-const BATTERS_TEAM2 = ['T. Head', 'D. Warner', 'M. Labuschagne', 'S. Smith', 'G. Maxwell', 'M. Marsh', 'P. Cummins'];
+const BATTERS_TEAM1 = [
+  'R. Sharma', 'S. Gill', 'V. Kohli', 'S. Iyer', 'K. Rahul',
+  'H. Pandya', 'R. Jadeja', 'A. Patel', 'K. Yadav', 'M. Shami', 'J. Bumrah',
+];
+const BATTERS_TEAM2 = [
+  'T. Head', 'D. Warner', 'M. Labuschagne', 'S. Smith', 'G. Maxwell',
+  'M. Marsh', 'A. Carey', 'P. Cummins', 'M. Starc', 'A. Zampa', 'J. Hazlewood',
+];
 const BOWLERS_TEAM1 = ['J. Bumrah', 'M. Shami', 'M. Siraj', 'K. Yadav', 'R. Jadeja'];
 const BOWLERS_TEAM2 = ['P. Cummins', 'M. Starc', 'J. Hazlewood', 'A. Zampa', 'G. Maxwell'];
 
@@ -125,9 +131,14 @@ async function generateNextBall(matchId = 'demo') {
     match.currentOver = Math.floor(newLegalBalls / 6);
     match.status = 'live';
 
-    // Handle wicket: bring in next batter
+    // Handle wicket: bring in next unused batter, ensuring striker !== nonStriker
     if (event.wicket && newWickets < 10) {
-      match.striker = battingPool[Math.min(newWickets + 1, battingPool.length - 1)];
+      const nextIdx = Math.min(newWickets + 1, battingPool.length - 1);
+      let incoming = battingPool[nextIdx];
+      if (incoming === match.nonStriker) {
+        incoming = battingPool.find((p) => p !== match.nonStriker) || incoming;
+      }
+      match.striker = incoming;
     }
 
     // Rotate strike on odd runs
